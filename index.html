@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>30秒でわかる｜清潔感優先順位診断</title>
+  <meta name="description" content="美容初心者の男性向け。ヒゲ・肌・髪・眉毛・口元・ニオイのどこから整えるべきかがわかる清潔感診断です。" />
+  <style>
+    :root{
+      --bg:#061426;
+      --bg2:#0A1F3D;
+      --card:#FFFFFF;
+      --text:#0B1F3A;
+      --muted:#6B7280;
+      --blue:#1E63D8;
+      --blue2:#60A5FA;
+      --line:#E6EEF8;
+      --soft:#F5F8FC;
+      --gold:#F59E0B;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(96,165,250,.28), transparent 28%),
+        radial-gradient(circle at 90% 18%, rgba(30,99,216,.32), transparent 30%),
+        linear-gradient(160deg,var(--bg),var(--bg2));
+      min-height:100vh;
+      line-height:1.7;
+    }
+    .wrap{width:min(720px,100%);margin:0 auto;padding:22px 16px 40px}
+    .brand{display:flex;align-items:center;gap:12px;color:#fff;margin:4px 0 18px}
+    .logo{
+      width:42px;height:42px;border-radius:14px;
+      background:linear-gradient(135deg,#fff,#CFE6FF);
+      color:var(--blue);display:grid;place-items:center;font-weight:900;
+      box-shadow:0 10px 30px rgba(0,0,0,.18)
+    }
+    .brand small{display:block;opacity:.82;font-size:12px;line-height:1.3}
+    .brand strong{font-size:15px;letter-spacing:.02em}
+    .hero{color:#fff;padding:14px 4px 10px}
+    .badge{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:7px 11px;border:1px solid rgba(255,255,255,.22);
+      border-radius:999px;background:rgba(255,255,255,.08);
+      font-size:12px;margin-bottom:14px
+    }
+    h1{margin:0;font-size:32px;line-height:1.22;letter-spacing:-.03em}
+    .hero p{margin:14px 0 0;color:rgba(255,255,255,.86);font-size:15px}
+    .card{
+      background:var(--card);border-radius:26px;padding:22px;
+      box-shadow:0 18px 60px rgba(0,0,0,.22);
+      margin-top:18px;overflow:hidden
+    }
+    .intro-list{display:grid;gap:10px;margin:18px 0}
+    .intro-item{
+      background:var(--soft);border:1px solid var(--line);
+      border-radius:16px;padding:12px 14px;font-size:14px
+    }
+    .primary{
+      appearance:none;border:0;width:100%;
+      background:linear-gradient(135deg,var(--blue),#164DB3);
+      color:#fff;border-radius:18px;padding:15px 16px;
+      font-weight:900;font-size:15px;cursor:pointer;
+      box-shadow:0 12px 28px rgba(30,99,216,.24)
+    }
+    .secondary{
+      appearance:none;border:0;background:#EEF4FC;color:var(--text);
+      border-radius:16px;padding:14px 16px;font-weight:900;font-size:15px;cursor:pointer
+    }
+    .progress{height:9px;background:#E9F1FB;border-radius:99px;overflow:hidden;margin-bottom:16px}
+    .bar{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--blue2));transition:.25s ease}
+    .step{color:var(--blue);font-weight:900;font-size:13px;margin-bottom:4px}
+    .question{font-weight:900;font-size:22px;line-height:1.45;margin:0 0 8px;letter-spacing:-.02em}
+    .hint{font-size:13px;color:var(--muted);margin:0 0 14px}
+    .options{display:grid;gap:10px;margin-top:14px}
+    .option{
+      display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;
+      border:1px solid var(--line);background:var(--soft);color:var(--text);
+      border-radius:18px;padding:14px;font-size:15px;cursor:pointer;transition:.18s ease
+    }
+    .option:hover{transform:translateY(-1px);border-color:#BED8FA}
+    .option.selected{border-color:var(--blue);background:#EAF3FF;box-shadow:0 0 0 3px rgba(30,99,216,.10)}
+    .dot{flex:0 0 auto;width:20px;height:20px;border-radius:999px;border:2px solid #B8C7DB;margin-top:2px;background:#fff}
+    .selected .dot{border-color:var(--blue);background:radial-gradient(circle,var(--blue) 42%,#fff 45%)}
+    .nav{display:flex;gap:10px;margin-top:18px}
+    .nav .primary{flex:1}
+    .nav .primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+    .hidden{display:none}
+    .notice{
+      margin-top:16px;font-size:12px;color:var(--muted);
+      background:#F7FAFE;border:1px solid var(--line);border-radius:16px;padding:12px
+    }
+    .result-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
+    .rank-badge{
+      min-width:52px;height:52px;border-radius:18px;
+      display:grid;place-items:center;background:#EAF3FF;color:var(--blue);
+      font-weight:900;font-size:20px
+    }
+    .result-title{font-size:26px;line-height:1.35;margin:0;letter-spacing:-.03em}
+    .result-sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+    .priority-card{
+      border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:12px;background:#fff
+    }
+    .priority-card.top{border-color:#BED8FA;background:linear-gradient(180deg,#F8FBFF,#fff)}
+    .category-label{font-weight:900;font-size:19px;margin:0}
+    .meter{height:10px;background:#E9F1FB;border-radius:999px;overflow:hidden;margin:10px 0}
+    .meter-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--blue2));width:0%;border-radius:999px}
+    .advice{font-size:14px;color:var(--text);margin:8px 0 0}
+    .action-list{margin:10px 0 0;padding-left:18px;font-size:14px}
+    .action-list li{margin:4px 0}
+    .cta{
+      display:block;text-align:center;text-decoration:none;
+      background:linear-gradient(135deg,var(--blue),#164DB3);
+      color:#fff;border-radius:18px;padding:14px 16px;
+      font-weight:900;margin-top:12px;box-shadow:0 12px 28px rgba(30,99,216,.22)
+    }
+    .subcta{
+      display:block;text-align:center;text-decoration:none;background:#EEF4FC;color:var(--text);
+      border-radius:18px;padding:13px 16px;font-weight:900;margin-top:10px
+    }
+    .summary-box{
+      background:#F7FAFE;border:1px solid var(--line);border-radius:20px;padding:14px;margin:14px 0
+    }
+    .summary-box strong{display:block;margin-bottom:4px}
+    .footer{color:rgba(255,255,255,.62);text-align:center;font-size:12px;margin-top:22px}
+    @media(max-width:420px){
+      h1{font-size:29px}.question{font-size:20px}.card{padding:19px;border-radius:24px}
+      .result-title{font-size:23px}.category-label{font-size:18px}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand">
+      <div class="logo">NJY</div>
+      <div>
+        <strong>メンズ美容｜清潔感アップ講座</strong>
+        <small>美容初心者の男性向け</small>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="badge">約30秒｜全12問</div>
+      <h1>清潔感<br>優先順位診断</h1>
+      <p>肌・ヒゲ・髪・眉・歯・ニオイ。あなたがまず整えるべき順番をチェックします。</p>
+    </section>
+
+    <section class="card" id="startCard">
+      <h2 class="question">美容初心者でもOK。<br>まずは今の状態を確認しましょう。</h2>
+      <p class="hint">回答後に「あなたの清潔感改善 優先順位TOP3」が表示されます。</p>
+      <div class="intro-list">
+        <div class="intro-item">✅ 商品を売るための診断ではなく、まず何から整えるべきかを整理します。</div>
+        <div class="intro-item">✅ 医療的な診断ではなく、見た目・第一印象のセルフチェックです。</div>
+        <div class="intro-item">✅ 迷ったら、今の自分に近いものを選べばOKです。</div>
+      </div>
+      <button class="primary" id="startBtn">診断をはじめる</button>
+    </section>
+
+    <section class="card hidden" id="quizCard">
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div class="step" id="stepText"></div>
+      <h2 class="question" id="questionText"></h2>
+      <p class="hint" id="hintText"></p>
+      <div class="options" id="options"></div>
+      <div class="nav">
+        <button class="secondary" id="backBtn" type="button">戻る</button>
+        <button class="primary" id="nextBtn" type="button" disabled>次へ</button>
+      </div>
+      <div class="notice">※この診断はセルフチェック用です。医療的な診断ではありません。</div>
+    </section>
+
+    <section class="card hidden" id="resultCard">
+      <div class="result-head">
+        <div class="rank-badge">診断</div>
+        <div>
+          <h2 class="result-title">あなたの清潔感改善<br>優先順位TOP3</h2>
+          <p class="result-sub" id="resultSub"></p>
+        </div>
+      </div>
+      <div class="summary-box" id="summaryBox"></div>
+      <div id="priorityList"></div>
+      <a class="subcta" href="#" id="retryBtn">もう一度診断する</a>
+      <div class="notice">
+        ※リンク先には広告が含まれる場合があります。効果を保証するものではなく、自分に合う方法を確認するための案内です。
+      </div>
+    </section>
+
+    <div class="footer">© メンズ美容｜清潔感アップ講座</div>
+  </main>
+
+  <script>
+    /*
+      ▼A8リンク差し替え場所
+      今は一部だけ仮リンクです。
+      A8のリンクが出たら、それぞれ差し替えてください。
+    */
+    const CTA_URLS = {
+      beard: "#",   // ヒゲ脱毛・青ヒゲ対策：承認後に差し替え
+      skin: "https://px.a8.net/svt/ejp?a8mat=4B3N6U+G9UK1E+328C+2HBG6A", // NULLなど時短スキンケア
+      acne: "https://www.orbis.co.jp/p/40000007/527371/?_acr=377ab4b11c76cc688c965aefbf6c703a&_acreqid=4c08edbc-d6d9-4d0e-8937-52600333b495",    // オルビス：肌荒れ・ニキビ対策
+      hair: "#",    // AGA・ヘアケア：承認後に差し替え
+      brow: "#",    // 眉毛ケア
+      mouth: "https://starwhitening.jp/af/?a8=_qhRSqjTcKldbh.LE24q1Flc2KCP4Kkqw2bELF.vOYWTcHhvOfkTafkvaH8L.Lk4yYsKrZhUaqhR3s00000019203001",   // star whitening：歯の黄ばみ対策
+      odor: "https://dentaly.jp/?a8=WQDdiQ7OU43uMD2_ny9_I5PmjcJh9c2k9yMn_JHa4afOUbDkp5tOj5tQM5J_2_t9jaK4HwDejQDd6s00000023224001",    // Dentaly：歯・口臭ケア
+      total: "#"    // lit.linkやまとめページ
+    };
+
+    const categories = {
+      beard:{
+        name:"ヒゲ・青ヒゲ",
+        short:"ヒゲ",
+        cta:"ヒゲ・青ヒゲ対策を見る",
+        advice:"青ヒゲやヒゲ剃り負けは、清潔感の印象に出やすいポイントです。まずは剃り方・保湿を見直し、気になる人はヒゲ対策を選択肢に入れてみてください。",
+        actions:["ヒゲ剃り後の保湿をする","深剃りしすぎない","青ヒゲが強い場合は専門的な対策も検討"]
+      },
+      skin:{
+        name:"基本の肌ケア",
+        short:"肌ケア",
+        cta:"初心者向けの時短スキンケアを見る",
+        advice:"テカリや乾燥があると、顔全体の印象が崩れやすくなります。まずは洗顔後の保湿を習慣化するところから始めるのがおすすめです。",
+        actions:["洗顔後に保湿する","続けやすいアイテムを選ぶ","朝の時短ケアから始める"]
+      },
+      acne:{
+        name:"肌荒れ・ニキビ",
+        short:"肌荒れ",
+        cta:"肌荒れ・ニキビ対策を見る",
+        advice:"肌荒れやニキビは、清潔感に直結しやすい悩みです。まずは肌荒れ向けのケアを少量から試して、自分の肌に合うか確認してみてください。",
+        actions:["ニキビ・肌荒れ向けケアを試す","肌をこすりすぎない","まずはミニセットで様子を見る"]
+      },
+      hair:{
+        name:"髪・薄毛・ベタつき",
+        short:"髪",
+        cta:"髪・ボリューム対策を見る",
+        advice:"髪のベタつき、寝ぐせ、ボリューム感は年齢以上に老けて見える原因になりやすいです。まずは頭皮の清潔感と髪型の整え方を見直しましょう。",
+        actions:["寝ぐせを残さない","頭皮のベタつきを見直す","薄毛が気になる場合は早めに情報収集"]
+      },
+      brow:{
+        name:"眉毛・目元",
+        short:"眉毛",
+        cta:"眉毛ケアを見る",
+        advice:"眉毛は顔の印象を大きく左右します。美容に抵抗がある男性でも、眉毛の長さを整えるだけで垢抜けて見えやすくなります。",
+        actions:["長い毛だけでもカットする","眉間の毛を整える","不安なら眉毛サロンも選択肢"]
+      },
+      mouth:{
+        name:"歯・口元",
+        short:"口元",
+        cta:"歯の黄ばみ対策を見る",
+        advice:"歯の黄ばみや口元の印象は、会話中に意外と見られています。歯みがき習慣に加えて、気になる人はホワイトニングも選択肢として考えてみてください。",
+        actions:["歯の黄ばみを確認する","毎日の歯みがきを見直す","気になる人はホワイトニングも検討"]
+      },
+      odor:{
+        name:"ニオイ対策",
+        short:"ニオイ",
+        cta:"ニオイ対策を見る",
+        advice:"口臭・体臭は自分では気づきにくいからこそ、毎日の習慣で差が出ます。歯・舌・汗・服のニオイをセットで見直しましょう。",
+        actions:["舌ケア・口臭ケアをする","汗対策を習慣化する","服やタオルのニオイも確認する"]
+      }
+    };
+
+    const questions = [
+      {
+        text:"朝、鏡を見たときに一番気になる部分は？",
+        hint:"直感で一番近いものを選んでください。",
+        options:[
+          {label:"青ヒゲ・ヒゲ剃り跡", scores:{beard:3}},
+          {label:"肌のテカリ・乾燥", scores:{skin:3}},
+          {label:"ニキビ・肌荒れ", scores:{acne:3}},
+          {label:"髪のベタつき・寝ぐせ", scores:{hair:3}},
+          {label:"歯・口元・ニオイ", scores:{mouth:2, odor:2}}
+        ]
+      },
+      {
+        text:"ヒゲについて、近いものは？",
+        hint:"青ヒゲ・剃り残し・肌荒れのチェックです。",
+        options:[
+          {label:"青ヒゲがかなり気になる", scores:{beard:4}},
+          {label:"毎朝剃っても夕方には気になる", scores:{beard:3}},
+          {label:"ヒゲ剃り後にヒリつきやすい", scores:{beard:2, skin:1}},
+          {label:"そこまで気にならない", scores:{}}
+        ]
+      },
+      {
+        text:"肌の状態について、近いものは？",
+        hint:"テカリ・乾燥・保湿習慣を見ます。",
+        options:[
+          {label:"テカリや脂っぽさが気になる", scores:{skin:3}},
+          {label:"乾燥やカサつきが気になる", scores:{skin:3}},
+          {label:"洗顔だけで保湿はしていない", scores:{skin:2}},
+          {label:"基本のケアはできている", scores:{}}
+        ]
+      },
+      {
+        text:"ニキビ・肌荒れについて、近いものは？",
+        hint:"肌荒れが清潔感に影響しているか確認します。",
+        options:[
+          {label:"ニキビ・赤みがよく気になる", scores:{acne:4}},
+          {label:"口まわりや頬にできやすい", scores:{acne:3}},
+          {label:"たまに気になる程度", scores:{acne:1}},
+          {label:"あまり気にならない", scores:{}}
+        ]
+      },
+      {
+        text:"髪について、近いものは？",
+        hint:"ベタつき・寝ぐせ・ボリューム感のチェックです。",
+        options:[
+          {label:"髪がベタつきやすい", scores:{hair:3}},
+          {label:"寝ぐせがそのままになりがち", scores:{hair:2}},
+          {label:"髪のボリュームや生え際が気になる", scores:{hair:4}},
+          {label:"あまり気にならない", scores:{}}
+        ]
+      },
+      {
+        text:"眉毛について、近いものは？",
+        hint:"意外と印象を変えやすいポイントです。",
+        options:[
+          {label:"ほとんど整えていない", scores:{brow:4}},
+          {label:"長い毛や眉間が気になる", scores:{brow:3}},
+          {label:"たまに整える程度", scores:{brow:1}},
+          {label:"定期的に整えている", scores:{}}
+        ]
+      },
+      {
+        text:"歯の色・口元について、近いものは？",
+        hint:"会話中や笑った時の印象です。",
+        options:[
+          {label:"歯の黄ばみがかなり気になる", scores:{mouth:4}},
+          {label:"コーヒー・お茶・タバコで着色が気になる", scores:{mouth:3}},
+          {label:"笑った時の口元に自信がない", scores:{mouth:2}},
+          {label:"あまり気にならない", scores:{}}
+        ]
+      },
+      {
+        text:"ニオイについて、近いものは？",
+        hint:"口臭・体臭・汗のニオイを見ます。",
+        options:[
+          {label:"口臭が気になる", scores:{odor:4, mouth:1}},
+          {label:"汗や体臭が気になる", scores:{odor:4}},
+          {label:"自分ではわからないので少し不安", scores:{odor:2}},
+          {label:"あまり気にならない", scores:{}}
+        ]
+      },
+      {
+        text:"美容・ケア用品について、近いものは？",
+        hint:"初心者向けの始めやすさを確認します。",
+        options:[
+          {label:"何を買えばいいかわからない", scores:{skin:2, total:3}},
+          {label:"化粧水や乳液の違いがよくわからない", scores:{skin:3}},
+          {label:"買っても続かないことが多い", scores:{skin:2, total:2}},
+          {label:"ある程度わかる", scores:{}}
+        ]
+      },
+      {
+        text:"人と会う前に不安になりやすいのは？",
+        hint:"第一印象で気になりやすい部分です。",
+        options:[
+          {label:"ヒゲ・口まわり", scores:{beard:3}},
+          {label:"肌の状態", scores:{skin:2, acne:2}},
+          {label:"髪型や薄毛", scores:{hair:3}},
+          {label:"口臭・歯の色", scores:{mouth:2, odor:2}},
+          {label:"全体的に何となく自信がない", scores:{total:3}}
+        ]
+      },
+      {
+        text:"一番早く変えたい印象は？",
+        hint:"目的に近いものを選んでください。",
+        options:[
+          {label:"疲れて見える印象を減らしたい", scores:{beard:1, skin:2, hair:1}},
+          {label:"不潔っぽく見えるのを避けたい", scores:{beard:1, odor:2, mouth:1}},
+          {label:"老けて見える印象を減らしたい", scores:{hair:2, mouth:1, skin:1}},
+          {label:"垢抜けたい", scores:{brow:2, skin:1, beard:1}},
+          {label:"何からでもいいので清潔感を上げたい", scores:{total:4}}
+        ]
+      },
+      {
+        text:"最後に、今の気持ちに近いものは？",
+        hint:"診断結果の優先順位を調整します。",
+        options:[
+          {label:"まずは簡単で続けやすいケアから始めたい", scores:{skin:2, total:2}},
+          {label:"悩みが深い部分からしっかり変えたい", scores:{beard:1, acne:1, hair:1, mouth:1}},
+          {label:"お金をかけすぎず最低限から始めたい", scores:{skin:1, brow:1, odor:1}},
+          {label:"自分に合う対策を比較してから決めたい", scores:{total:3}}
+        ]
+      }
+    ];
+
+    let current = 0;
+    const answers = Array(questions.length).fill(null);
+    const startCard = document.getElementById("startCard");
+    const quizCard = document.getElementById("quizCard");
+    const resultCard = document.getElementById("resultCard");
+    const bar = document.getElementById("bar");
+    const stepText = document.getElementById("stepText");
+    const questionText = document.getElementById("questionText");
+    const hintText = document.getElementById("hintText");
+    const optionsEl = document.getElementById("options");
+    const backBtn = document.getElementById("backBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    document.getElementById("startBtn").addEventListener("click", ()=>{
+      startCard.classList.add("hidden");
+      quizCard.classList.remove("hidden");
+      renderQuestion();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+
+    function renderQuestion(){
+      const q = questions[current];
+      stepText.textContent = `Q${current+1} / ${questions.length}`;
+      questionText.textContent = q.text;
+      hintText.textContent = q.hint || "";
+      bar.style.width = `${(current / questions.length) * 100}%`;
+      optionsEl.innerHTML = "";
+      q.options.forEach((op, idx)=>{
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option" + (answers[current] === idx ? " selected" : "");
+        btn.innerHTML = `<span class="dot"></span><span>${op.label}</span>`;
+        btn.addEventListener("click", ()=>{
+          answers[current] = idx;
+          renderQuestion();
+        });
+        optionsEl.appendChild(btn);
+      });
+      backBtn.style.visibility = current === 0 ? "hidden" : "visible";
+      nextBtn.disabled = answers[current] === null;
+      nextBtn.textContent = current === questions.length - 1 ? "診断結果を見る" : "次へ";
+    }
+
+    function calcScores(){
+      const scores = {
+        beard:0, skin:0, acne:0, hair:0, brow:0, mouth:0, odor:0, total:0
+      };
+      answers.forEach((ans, i)=>{
+        if(ans === null) return;
+        const selectedScores = questions[i].options[ans].scores || {};
+        Object.keys(selectedScores).forEach(k=>{
+          scores[k] = (scores[k] || 0) + selectedScores[k];
+        });
+      });
+
+      // total is an uncertainty/general score. Spread a little to core beginner actions.
+      if(scores.total >= 6){
+        scores.skin += 1;
+        scores.brow += 1;
+        scores.odor += 1;
+      }
+
+      const ranked = Object.keys(scores)
+        .filter(k => k !== "total")
+        .map(k => ({key:k, score:scores[k]}))
+        .sort((a,b)=> b.score - a.score);
+
+      return {scores, ranked};
+    }
+
+    function scorePercent(score){
+      return Math.max(8, Math.min(100, Math.round(score / 10 * 100)));
+    }
+
+    function overallComment(top3){
+      const topNames = top3.map(x => categories[x.key].short).join("・");
+      if(top3[0].score <= 2){
+        return `<strong>全体的には大きな崩れは少なめです。</strong>さらに印象を上げるなら、${topNames}を少し整えるだけでも十分です。`;
+      }
+      if(top3[0].score >= 7){
+        return `<strong>まず優先して整えるべきポイントがはっきりしています。</strong>${topNames}から見直すと、清潔感の変化を感じやすいです。`;
+      }
+      return `<strong>清潔感アップは、優先順位を決めると始めやすいです。</strong>今は${topNames}から順番に見直すのがおすすめです。`;
+    }
+
+    function showResult(){
+      const {scores, ranked} = calcScores();
+      const top3 = ranked.slice(0,3);
+      document.getElementById("resultSub").textContent = "点数が高い順に、今見直すべきポイントを表示しています。";
+      document.getElementById("summaryBox").innerHTML = overallComment(top3);
+
+      const list = document.getElementById("priorityList");
+      list.innerHTML = "";
+
+      top3.forEach((item, idx)=>{
+        const cat = categories[item.key];
+        const card = document.createElement("div");
+        card.className = "priority-card" + (idx === 0 ? " top" : "");
+        const rankText = idx === 0 ? "最優先" : `${idx+1}番目`;
+        const url = CTA_URLS[item.key] || "#";
+        card.innerHTML = `
+          <div class="result-head">
+            <div class="rank-badge">${idx+1}</div>
+            <div>
+              <p class="category-label">${rankText}：${cat.name}</p>
+              <p class="result-sub">スコア：${item.score}</p>
+            </div>
+          </div>
+          <div class="meter"><div class="meter-fill" style="width:${scorePercent(item.score)}%"></div></div>
+          <p class="advice">${cat.advice}</p>
+          <ul class="action-list">
+            ${cat.actions.map(a=>`<li>${a}</li>`).join("")}
+          </ul>
+          <a class="cta" href="${url}" rel="nofollow sponsored">${cat.cta}</a>
+        `;
+        list.appendChild(card);
+      });
+
+      quizCard.classList.add("hidden");
+      resultCard.classList.remove("hidden");
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    backBtn.addEventListener("click", ()=>{
+      if(current > 0){
+        current--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", ()=>{
+      if(answers[current] === null) return;
+      if(current === questions.length - 1){
+        bar.style.width = "100%";
+        showResult();
+      }else{
+        current++;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById("retryBtn").addEventListener("click", (e)=>{
+      e.preventDefault();
+      for(let i=0;i<answers.length;i++) answers[i] = null;
+      current = 0;
+      resultCard.classList.add("hidden");
+      startCard.classList.remove("hidden");
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+  </script>
+</body>
+</html>
